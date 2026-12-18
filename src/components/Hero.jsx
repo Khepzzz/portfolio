@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, Code2, Sparkles } from 'lucide-react';
 import { profile } from '../data/profile';
 import { assetUrl } from '../utils/assetUrl';
@@ -10,6 +10,7 @@ export default function Hero({ modalOpen = false }) {
   const [roleIdx, setRoleIdx] = useState(0);
   const [charCount, setCharCount] = useState(0);
   const [deleting, setDeleting] = useState(false);
+  const hudRef = useRef(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -43,10 +44,33 @@ export default function Hero({ modalOpen = false }) {
     return () => clearTimeout(timer);
   }, [charCount, deleting, roleIdx, roles]);
 
+  const handleHeroPointerMove = (e) => {
+    const el = hudRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    const clampedX = Math.max(-1, Math.min(1, nx));
+    const clampedY = Math.max(-1, Math.min(1, ny));
+    el.style.setProperty('--px', clampedX.toFixed(3));
+    el.style.setProperty('--py', clampedY.toFixed(3));
+  };
+
+  const resetHeroPointer = () => {
+    const el = hudRef.current;
+    if (!el) return;
+    el.style.setProperty('--px', '0');
+    el.style.setProperty('--py', '0');
+  };
+
   const displayedRole = roles[roleIdx].slice(0, charCount);
 
   return (
-    <section className="hero">
+    <section
+      className="hero"
+      onMouseMove={handleHeroPointerMove}
+      onMouseLeave={resetHeroPointer}
+    >
       <div className="hero-grid" aria-hidden="true" />
       <div className="hero-glow" aria-hidden="true" />
       <ParticleField paused={modalOpen} />
@@ -111,7 +135,7 @@ export default function Hero({ modalOpen = false }) {
           </div>
 
           <div className="hero-visual">
-            <div className="avatar-hud">
+            <div ref={hudRef} className="avatar-hud">
               <span className="avatar-corner avatar-corner--tl" aria-hidden="true" />
               <span className="avatar-corner avatar-corner--tr" aria-hidden="true" />
               <span className="avatar-corner avatar-corner--bl" aria-hidden="true" />
@@ -124,14 +148,92 @@ export default function Hero({ modalOpen = false }) {
 
               <div className="avatar-frame">
                 <div className="avatar-inner">
-                  <img
-                    src={assetUrl(profile.avatar)}
-                    alt={profile.fullName}
-                    width={800}
-                    height={800}
-                    fetchPriority="high"
-                    className="avatar-img"
-                  />
+                  {/* Layer 1: Dual Neon Ambient Backdrop & Floor Pedestal */}
+                  <div className="avatar-bg-aura" aria-hidden="true" />
+                  <div className="avatar-bg-grid" aria-hidden="true" />
+
+                  {/* Layer 2: Animated SVG Cyber HUD Behind Subject */}
+                  <svg
+                    viewBox="0 0 300 300"
+                    className="avatar-hud-svg"
+                    aria-hidden="true"
+                  >
+                    {/* Glowing circuit traces */}
+                    <g className="hud-circuits">
+                      <path d="M 10 92 L 58 92 L 88 122" />
+                      <path d="M 18 205 L 68 205 L 96 178" />
+                      <path d="M 290 88 L 242 88 L 214 116" />
+                      <path d="M 284 202 L 236 202 L 208 174" />
+                      <circle cx="88" cy="122" r="2.6" className="hud-node hud-node--violet" />
+                      <circle cx="96" cy="178" r="2.6" className="hud-node hud-node--violet" />
+                      <circle cx="214" cy="116" r="2.6" className="hud-node hud-node--cyan" />
+                      <circle cx="208" cy="174" r="2.6" className="hud-node hud-node--cyan" />
+                    </g>
+
+                    {/* Outer rotating tick ring */}
+                    <g className="hud-ring-cw">
+                      <circle
+                        cx="150"
+                        cy="132"
+                        r="102"
+                        fill="none"
+                        stroke="rgba(139, 92, 246, 0.32)"
+                        strokeWidth="1.5"
+                        strokeDasharray="4 6"
+                      />
+                      <circle
+                        cx="150"
+                        cy="132"
+                        r="92"
+                        fill="none"
+                        stroke="rgba(34, 211, 238, 0.55)"
+                        strokeWidth="3"
+                        strokeDasharray="46 28 14 42"
+                        strokeLinecap="round"
+                      />
+                    </g>
+
+                    {/* Inner counter-rotating reactor arcs */}
+                    <g className="hud-ring-ccw">
+                      <circle
+                        cx="150"
+                        cy="132"
+                        r="74"
+                        fill="none"
+                        stroke="rgba(196, 181, 253, 0.55)"
+                        strokeWidth="2.5"
+                        strokeDasharray="34 26 12 36"
+                        strokeLinecap="round"
+                      />
+                      <circle
+                        cx="150"
+                        cy="132"
+                        r="62"
+                        fill="none"
+                        stroke="rgba(34, 211, 238, 0.3)"
+                        strokeWidth="1"
+                        strokeDasharray="2 5"
+                      />
+                    </g>
+                  </svg>
+
+                  {/* Animated pedestal rings at bottom */}
+                  <div className="avatar-floor" aria-hidden="true">
+                    <span className="floor-ring floor-ring--1" />
+                    <span className="floor-ring floor-ring--2" />
+                  </div>
+
+                  {/* Layer 3: Sharp Foreground Portrait Cutout */}
+                  <div className="avatar-cutout-wrap">
+                    <img
+                      src={assetUrl(profile.avatar)}
+                      alt={profile.fullName}
+                      width={800}
+                      height={800}
+                      fetchPriority="high"
+                      className="avatar-img"
+                    />
+                  </div>
                 </div>
               </div>
 

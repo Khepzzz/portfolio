@@ -22,7 +22,7 @@ export const profile = {
     'Media & Roblox Pipeline Creator',
   ],
   status: 'Open for Work & Collaboration',
-  avatar: 'aset/profil1.webp',
+  avatar: 'aset/profil-cutout.webp',
   heroTechTag: 'Web • Automation • AI',
   birthDate: '2002-10-15',
   birthDisplay: 'Jepara, October 15, 2002',
