@@ -37,12 +37,13 @@
 
 .cmdk-input {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: none;
   outline: none;
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: 16px;
 }
 
 .cmdk-input::placeholder {

@@ -94,7 +94,7 @@ export default function ProjectModal({ project, onClose }) {
               <span className="modal-dot-ui modal-dot-ui--cyan" />
               <span className="modal-dot-ui modal-dot-ui--dim" />
             </div>
-            <div>
+            <div className="modal-head__text">
               <p className="modal-head__meta">
                 {isArch ? 'ARCHITECTURE_INSPECTOR' : 'SYSTEM_INSPECTOR'} // {project.category} •{' '}
                 {project.year}
