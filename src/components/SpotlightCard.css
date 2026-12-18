@@ -1,3 +1,9 @@
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
 .spotlight-card {
   position: relative;
   border-radius: var(--radius-lg);
@@ -31,7 +37,13 @@
   left: 12%;
   right: 12%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.55), rgba(34, 211, 238, 0.45), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(139, 92, 246, 0.55),
+    rgba(34, 211, 238, 0.45),
+    transparent
+  );
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
@@ -46,4 +58,45 @@
 .spotlight-card:hover::before,
 .spotlight-card:hover::after {
   opacity: 1;
+}
+
+/* Animated Cyber Border Beam */
+.spotlight-card__beam {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 2;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0%,
+    transparent 72%,
+    rgba(139, 92, 246, 0.65) 84%,
+    rgba(34, 211, 238, 0.9) 94%,
+    transparent 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: borderBeamSpin 7s linear infinite;
+  opacity: 0.82;
+}
+
+@keyframes borderBeamSpin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-card__beam {
+    animation: none;
+    opacity: 0.35;
+  }
 }

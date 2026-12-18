@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
+  ArrowUpRight,
   Bot,
   CheckCircle2,
   Cpu,
@@ -28,9 +29,8 @@ export default function Projects({ onSelectProject }) {
   const countFor = (id) =>
     id === 'all' ? projects.length : projects.filter((p) => p.group === id).length;
 
-  // Keep layout balanced: when count is 6 -> top 2 featured full-width + 4 in 2-col grid.
-  // When count is odd (e.g. 3 or 1) -> top 1 featured full-width + rest in 2-col grid.
-  const featuredCount = filteredProjects.length >= 6 ? 2 : filteredProjects.length % 2 === 1 ? 1 : 0;
+  const featuredCount =
+    filteredProjects.length >= 6 ? 2 : filteredProjects.length % 2 === 1 ? 1 : 0;
 
   return (
     <section
@@ -73,12 +73,13 @@ export default function Projects({ onSelectProject }) {
             return (
               <SpotlightCard
                 key={project.id}
+                beam={isFeatured}
                 className={`project-card ${
                   isFeatured ? 'project-card--featured' : 'project-card--compact'
                 }`}
               >
                 <div className={isFeatured ? 'project-grid' : 'project-stack'}>
-                  {/* Visual: Screenshot Viewfinder OR Architecture Blueprint */}
+                  {/* Visual: Clean App Window Chrome OR Architecture Blueprint */}
                   {isArch ? (
                     <button
                       type="button"
@@ -114,7 +115,8 @@ export default function Projects({ onSelectProject }) {
                           <span>{project.modules.length} Code Modules</span>
                         </span>
                         <span className="preview-chip preview-chip--muted">
-                          Inspect Architecture
+                          <span>Inspect</span>
+                          <ArrowUpRight size={13} />
                         </span>
                       </div>
                     </button>
@@ -122,34 +124,43 @@ export default function Projects({ onSelectProject }) {
                     <button
                       type="button"
                       onClick={() => onSelectProject(project)}
-                      className="project-preview-btn tilt-surface"
+                      className="project-window tilt-surface"
                     >
-                      <img
-                        src={assetUrl(project.previewImg || project.img)}
-                        alt={project.title}
-                        loading="lazy"
-                        className="project-preview-img"
-                      />
-                      <div className="project-preview-overlay" />
+                      {/* Clean Window Top Chrome — keeps screenshot 100% unobstructed */}
+                      <div className="project-window__bar">
+                        <div className="project-window__dots" aria-hidden="true">
+                          <span className="win-dot win-dot--violet" />
+                          <span className="win-dot win-dot--cyan" />
+                          <span className="win-dot win-dot--dim" />
+                        </div>
 
-                      <span className="hud-bracket hud-bracket--tl" aria-hidden="true" />
-                      <span className="hud-bracket hud-bracket--tr" aria-hidden="true" />
-                      <span className="hud-bracket hud-bracket--bl" aria-hidden="true" />
-                      <span className="hud-bracket hud-bracket--br" aria-hidden="true" />
+                        <span className="project-window__domain">
+                          {project.domain || 'app.local'}
+                        </span>
 
-                      <div className="project-preview-top">
-                        <span className="preview-live">
-                          <span className="preview-live__dot" aria-hidden="true" />
-                          <span>{isFeatured ? 'FEATURED_SYSTEM' : 'SYSTEM_PREVIEW'}</span>
+                        <span className="project-window__views">
+                          <Eye size={12} />
+                          <span>{project.modules.length} Views</span>
                         </span>
                       </div>
 
-                      <div className="project-preview-meta">
-                        <span className="preview-chip">
-                          <Eye size={13} />
-                          <span>{project.modules.length} Interactive Views</span>
-                        </span>
-                        <span className="preview-chip preview-chip--muted">Open Inspector</span>
+                      <div className="project-window__screen">
+                        <img
+                          src={assetUrl(project.previewImg || project.img)}
+                          alt={project.title}
+                          loading="lazy"
+                          className="project-preview-img"
+                        />
+                        <span className="project-scanline" aria-hidden="true" />
+                        <span className="hud-bracket hud-bracket--tl" aria-hidden="true" />
+                        <span className="hud-bracket hud-bracket--tr" aria-hidden="true" />
+                        <span className="hud-bracket hud-bracket--bl" aria-hidden="true" />
+                        <span className="hud-bracket hud-bracket--br" aria-hidden="true" />
+
+                        <div className="project-hover-cta">
+                          <span>Open System Inspector</span>
+                          <ArrowUpRight size={14} />
+                        </div>
                       </div>
                     </button>
                   )}

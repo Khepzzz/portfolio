@@ -118,4 +118,11 @@
   .footer-links {
     justify-content: center;
   }
+
+  .back-to-top {
+    right: 0.9rem;
+    bottom: 0.9rem;
+    width: 38px;
+    height: 38px;
+  }
 }

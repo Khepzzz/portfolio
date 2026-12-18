@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import TechTicker from './components/TechTicker';
 import About from './components/About';
 import Education from './components/Education';
 import Projects from './components/Projects';
@@ -34,7 +35,7 @@ export default function App() {
       <Navbar onOpenPalette={() => setPaletteOpen(true)} />
       <main>
         <Hero modalOpen={overlayOpen} />
-        <SectionDivider label="profile_module" />
+        <TechTicker />
         <About />
         <SectionDivider label="academic_log" />
         <Education />

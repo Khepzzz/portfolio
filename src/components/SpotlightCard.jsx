@@ -4,6 +4,7 @@ import './SpotlightCard.css';
 export default function SpotlightCard({
   children,
   className = '',
+  beam = false,
   as: Component = 'div',
   ...props
 }) {
@@ -21,9 +22,10 @@ export default function SpotlightCard({
     <Component
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      className={`spotlight-card ${className}`.trim()}
+      className={`spotlight-card ${beam ? 'spotlight-card--beam' : ''} ${className}`.trim()}
       {...props}
     >
+      {beam && <span className="spotlight-card__beam" aria-hidden="true" />}
       {children}
     </Component>
   );

@@ -95,14 +95,15 @@
   width: 72px;
   height: 72px;
   border-radius: 14px;
-  background: var(--bg-inset);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: radial-gradient(circle at 30% 30%, rgba(139, 92, 246, 0.2), var(--bg-inset) 75%);
+  border: 1px solid rgba(139, 92, 246, 0.26);
   padding: 0.6rem;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: var(--accent-violet-soft);
+  color: var(--accent-cyan);
+  box-shadow: inset 0 0 18px rgba(34, 211, 238, 0.08);
 }
 
 .edu-logo-box img {

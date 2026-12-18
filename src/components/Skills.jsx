@@ -75,7 +75,7 @@ export default function Skills() {
         />
 
         {/* ROW 1: Cyber Command Terminal + Hard Skills Matrix */}
-        <SpotlightCard className="cyber-console">
+        <SpotlightCard beam className="cyber-console">
           <div className="console-topbar">
             <div className="console-traffic" aria-hidden="true">
               <span className="traffic-dot traffic-dot--violet" />

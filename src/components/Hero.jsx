@@ -146,94 +146,91 @@ export default function Hero({ modalOpen = false }) {
               <div className="avatar-orbit avatar-orbit--inner" aria-hidden="true" />
               <div className="avatar-halo" aria-hidden="true" />
 
-              <div className="avatar-frame">
-                <div className="avatar-inner">
-                  {/* Layer 1: Dual Neon Ambient Backdrop & Floor Pedestal */}
-                  <div className="avatar-bg-aura" aria-hidden="true" />
-                  <div className="avatar-bg-grid" aria-hidden="true" />
+              {/* Circular Reactor Backdrop Frame */}
+              <div className="avatar-stage">
+                <div className="avatar-frame">
+                  <div className="avatar-inner">
+                    <div className="avatar-bg-aura" aria-hidden="true" />
+                    <div className="avatar-bg-grid" aria-hidden="true" />
 
-                  {/* Layer 2: Animated SVG Cyber HUD Behind Subject */}
-                  <svg
-                    viewBox="0 0 300 300"
-                    className="avatar-hud-svg"
-                    aria-hidden="true"
-                  >
-                    {/* Glowing circuit traces */}
-                    <g className="hud-circuits">
-                      <path d="M 10 92 L 58 92 L 88 122" />
-                      <path d="M 18 205 L 68 205 L 96 178" />
-                      <path d="M 290 88 L 242 88 L 214 116" />
-                      <path d="M 284 202 L 236 202 L 208 174" />
-                      <circle cx="88" cy="122" r="2.6" className="hud-node hud-node--violet" />
-                      <circle cx="96" cy="178" r="2.6" className="hud-node hud-node--violet" />
-                      <circle cx="214" cy="116" r="2.6" className="hud-node hud-node--cyan" />
-                      <circle cx="208" cy="174" r="2.6" className="hud-node hud-node--cyan" />
-                    </g>
+                    <svg
+                      viewBox="0 0 300 300"
+                      className="avatar-hud-svg"
+                      aria-hidden="true"
+                    >
+                      <g className="hud-circuits">
+                        <path d="M 10 92 L 58 92 L 88 122" />
+                        <path d="M 18 205 L 68 205 L 96 178" />
+                        <path d="M 290 88 L 242 88 L 214 116" />
+                        <path d="M 284 202 L 236 202 L 208 174" />
+                        <circle cx="88" cy="122" r="2.6" className="hud-node hud-node--violet" />
+                        <circle cx="96" cy="178" r="2.6" className="hud-node hud-node--violet" />
+                        <circle cx="214" cy="116" r="2.6" className="hud-node hud-node--cyan" />
+                        <circle cx="208" cy="174" r="2.6" className="hud-node hud-node--cyan" />
+                      </g>
 
-                    {/* Outer rotating tick ring */}
-                    <g className="hud-ring-cw">
-                      <circle
-                        cx="150"
-                        cy="132"
-                        r="102"
-                        fill="none"
-                        stroke="rgba(139, 92, 246, 0.32)"
-                        strokeWidth="1.5"
-                        strokeDasharray="4 6"
-                      />
-                      <circle
-                        cx="150"
-                        cy="132"
-                        r="92"
-                        fill="none"
-                        stroke="rgba(34, 211, 238, 0.55)"
-                        strokeWidth="3"
-                        strokeDasharray="46 28 14 42"
-                        strokeLinecap="round"
-                      />
-                    </g>
+                      <g className="hud-ring-cw">
+                        <circle
+                          cx="150"
+                          cy="134"
+                          r="106"
+                          fill="none"
+                          stroke="rgba(139, 92, 246, 0.36)"
+                          strokeWidth="1.5"
+                          strokeDasharray="4 6"
+                        />
+                        <circle
+                          cx="150"
+                          cy="134"
+                          r="95"
+                          fill="none"
+                          stroke="rgba(34, 211, 238, 0.62)"
+                          strokeWidth="3"
+                          strokeDasharray="50 26 14 40"
+                          strokeLinecap="round"
+                        />
+                      </g>
 
-                    {/* Inner counter-rotating reactor arcs */}
-                    <g className="hud-ring-ccw">
-                      <circle
-                        cx="150"
-                        cy="132"
-                        r="74"
-                        fill="none"
-                        stroke="rgba(196, 181, 253, 0.55)"
-                        strokeWidth="2.5"
-                        strokeDasharray="34 26 12 36"
-                        strokeLinecap="round"
-                      />
-                      <circle
-                        cx="150"
-                        cy="132"
-                        r="62"
-                        fill="none"
-                        stroke="rgba(34, 211, 238, 0.3)"
-                        strokeWidth="1"
-                        strokeDasharray="2 5"
-                      />
-                    </g>
-                  </svg>
+                      <g className="hud-ring-ccw">
+                        <circle
+                          cx="150"
+                          cy="134"
+                          r="76"
+                          fill="none"
+                          stroke="rgba(196, 181, 253, 0.6)"
+                          strokeWidth="2.5"
+                          strokeDasharray="36 24 12 34"
+                          strokeLinecap="round"
+                        />
+                        <circle
+                          cx="150"
+                          cy="134"
+                          r="63"
+                          fill="none"
+                          stroke="rgba(34, 211, 238, 0.34)"
+                          strokeWidth="1"
+                          strokeDasharray="2 5"
+                        />
+                      </g>
+                    </svg>
 
-                  {/* Animated pedestal rings at bottom */}
-                  <div className="avatar-floor" aria-hidden="true">
-                    <span className="floor-ring floor-ring--1" />
-                    <span className="floor-ring floor-ring--2" />
+                    <div className="avatar-floor" aria-hidden="true">
+                      <span className="floor-ring floor-ring--1" />
+                      <span className="floor-ring floor-ring--2" />
+                    </div>
                   </div>
+                </div>
 
-                  {/* Layer 3: Sharp Foreground Portrait Cutout */}
-                  <div className="avatar-cutout-wrap">
-                    <img
-                      src={assetUrl(profile.avatar)}
-                      alt={profile.fullName}
-                      width={800}
-                      height={800}
-                      fetchPriority="high"
-                      className="avatar-img"
-                    />
-                  </div>
+                {/* 3D Pop-Out Cutout Layer: bottom clipped to exact circle arc, head rises above top rim */}
+                <div className="avatar-popout">
+                  <img
+                    src={assetUrl(profile.avatar)}
+                    alt={profile.fullName}
+                    width={800}
+                    height={800}
+                    fetchPriority="high"
+                    className="avatar-img"
+                  />
                 </div>
               </div>
 

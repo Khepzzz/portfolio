@@ -107,6 +107,17 @@ export const hardSkills = [
     status: 'PRIMARY',
   },
   {
+    id: 'rest-ws',
+    name: 'REST API & WebSocket',
+    category: 'web',
+    tag: 'REALTIME',
+    command: 'ws://localhost:8000/ws/logs',
+    level: 86,
+    summary: 'RESTful JSON services, live WebSocket telemetry/log streaming, webhook bridges, and async HTTP clients.',
+    appliedIn: 'NeoBot Live Dashboard Stream, Roblox Studio Bridge & Express APIs',
+    status: 'STREAMING',
+  },
+  {
     id: 'figma',
     name: 'Figma UI/UX',
     category: 'design',

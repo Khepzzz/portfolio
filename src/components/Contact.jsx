@@ -76,7 +76,7 @@ export default function Contact() {
         </div>
 
         {/* Interactive Quick Uplink Composer */}
-        <SpotlightCard className="uplink-composer">
+        <SpotlightCard beam className="uplink-composer">
           <div className="composer-topbar">
             <div className="composer-title">
               <Terminal size={14} />
