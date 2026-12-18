@@ -1,0 +1,56 @@
+.section-header {
+  max-width: 680px;
+  margin-inline: auto;
+  margin-bottom: 3.25rem;
+  text-align: center;
+}
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.38rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.28);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-violet-soft);
+  margin-bottom: 0.95rem;
+}
+
+.section-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 10px var(--accent-cyan);
+}
+
+.section-title {
+  font-size: clamp(1.95rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.section-subtitle {
+  margin-top: 0.75rem;
+  font-size: 0.96rem;
+  color: var(--text-muted);
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+@media (max-width: 768px) {
+  .section-header {
+    margin-bottom: 2.35rem;
+  }
+
+  .section-subtitle {
+    font-size: 0.9rem;
+  }
+}

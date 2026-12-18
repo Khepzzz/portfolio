@@ -1,0 +1,328 @@
+.uplink-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.68rem 1.1rem;
+  margin-bottom: 1.25rem;
+  border-radius: 12px;
+  background: var(--bg-inset);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.uplink-banner__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--accent-emerald);
+}
+
+.uplink-banner__loc {
+  color: var(--text-dim);
+}
+
+/* Interactive Quick Uplink Composer */
+.uplink-composer {
+  margin-bottom: 1.25rem;
+}
+
+.composer-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: rgba(15, 19, 34, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.composer-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.composer-title svg {
+  color: var(--accent-cyan);
+}
+
+.composer-badge {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(34, 211, 238, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  color: var(--accent-cyan);
+}
+
+.composer-body {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.composer-row {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 1rem;
+}
+
+.composer-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.composer-field label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.composer-field input,
+.composer-field textarea {
+  width: 100%;
+  padding: 0.68rem 0.85rem;
+  border-radius: 10px;
+  background: var(--bg-inset);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+
+.composer-field input:focus,
+.composer-field textarea:focus {
+  border-color: var(--border-cyan);
+}
+
+.composer-field input::placeholder,
+.composer-field textarea::placeholder {
+  color: var(--text-dim);
+}
+
+.topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.topic-chip {
+  padding: 0.42rem 0.72rem;
+  border-radius: 8px;
+  background: var(--bg-inset);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.topic-chip:hover {
+  color: var(--text-primary);
+  border-color: rgba(139, 92, 246, 0.4);
+}
+
+.topic-chip--active {
+  color: #ffffff;
+  background: rgba(139, 92, 246, 0.2);
+  border-color: rgba(34, 211, 238, 0.5);
+}
+
+.composer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.contact-primary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.contact-card {
+  padding: 1.5rem 1.65rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.contact-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.channel-tag--violet {
+  color: var(--accent-violet-soft);
+}
+
+.channel-tag--emerald {
+  color: var(--accent-emerald);
+}
+
+.channel-status {
+  color: var(--text-dim);
+}
+
+.contact-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.contact-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-icon--violet {
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  color: var(--accent-violet-soft);
+}
+
+.contact-icon--emerald {
+  background: rgba(52, 211, 153, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  color: var(--accent-emerald);
+}
+
+.contact-card__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.contact-card__sub {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border-radius: 9px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.contact-btn--violet {
+  background: var(--accent-violet);
+  color: #ffffff;
+}
+
+.contact-btn--violet:hover {
+  background: #7c3aed;
+}
+
+.contact-btn--emerald {
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #a7f3d0;
+}
+
+.contact-btn--emerald:hover {
+  background: rgba(16, 185, 129, 0.28);
+}
+
+.contact-btn--copy {
+  background: var(--bg-inset);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.contact-btn--copy:hover {
+  border-color: var(--border-cyan);
+}
+
+.contact-btn--copied {
+  border-color: rgba(52, 211, 153, 0.45);
+  color: var(--accent-emerald);
+}
+
+.contact-socials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.social-row {
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.social-row__left {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.social-row__title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.social-row__handle {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-dim);
+}
+
+.social-row__arrow {
+  color: var(--text-dim);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.social-row:hover .social-row__arrow {
+  color: var(--accent-cyan);
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 720px) {
+  .composer-row,
+  .contact-primary,
+  .contact-socials {
+    grid-template-columns: 1fr;
+  }
+}

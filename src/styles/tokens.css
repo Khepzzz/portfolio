@@ -1,0 +1,41 @@
+:root {
+  /* Deep Obsidian Palette */
+  --bg-obsidian: #04050a;
+  --bg-surface: #0a0c15;
+  --bg-surface-elevated: #0f1322;
+  --bg-inset: #060810;
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.07);
+  --border-hover: rgba(139, 92, 246, 0.42);
+  --border-cyan: rgba(34, 211, 238, 0.35);
+
+  /* Text Hierarchy */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  /* Tech Accents */
+  --accent-violet: #8b5cf6;
+  --accent-violet-soft: #c4b5fd;
+  --accent-indigo: #6366f1;
+  --accent-cyan: #22d3ee;
+  --accent-emerald: #34d399;
+  --accent-rose: #fb7185;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii & Layout */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+  --container-max: 1140px;
+  --container-narrow: 920px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
